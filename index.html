@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXAM PRO | M DOT SOFT</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">EP</div><div><b>EXAM PRO</b><small>by M DOT SOFT</small></div></div>
+  <div class="school-switch"><small>WORKSPACE</small><b>Demo School</b><span>⌄</span></div>
+  <nav>
+    <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav" data-page="paper">▤ <span>Paper Generator</span></button>
+    <button class="nav" data-page="questions">☷ <span>Question Bank</span></button>
+    <button class="nav" data-page="syllabus">▧ <span>Syllabus & Books</span></button>
+    <button class="nav" data-page="exams">◷ <span>Examinations</span></button>
+    <button class="nav" data-page="results">▥ <span>Results & Marks</span></button>
+    <button class="nav" data-page="settings">⚙ <span>Settings</span></button>
+  </nav>
+  <div class="sidebar-foot"><div class="avatar">SA</div><div><b>School Admin</b><small>Administrator</small></div><span>⋯</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><small>EXAMINATION MANAGEMENT</small><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="status"><i></i> Demo workspace</span><button class="profile">SA</button></div></header>
+<section id="dashboard" class="page active">
+  <div class="welcome"><div><p class="eyebrow">WELCOME TO EXAM PRO</p><h2>Examinations, made simpler.</h2><p>Create structured question papers, manage question banks and prepare print-ready PDFs.</p></div><button class="primary" data-go="paper">＋ Create question paper</button></div>
+  <div class="stats"><article><small>QUESTION BANK</small><strong id="questionCount">0</strong><span>Saved questions</span></article><article><small>PAPERS CREATED</small><strong id="paperCount">0</strong><span>This workspace</span></article><article><small>EXAM TYPES</small><strong>6</strong><span>Unit test to annual</span></article><article><small>LANGUAGES</small><strong>4+</strong><span>Expandable support</span></article></div>
+  <div class="grid-two"><article class="card"><div class="card-head"><div><h3>Quick actions</h3><p>Start with a common task</p></div></div><div class="quick"><button data-go="paper"><b>＋</b><span><strong>Generate paper</strong><small>Build a printable question paper</small></span>›</button><button data-go="questions"><b>☷</b><span><strong>Add questions</strong><small>Grow your subject question bank</small></span>›</button><button data-go="syllabus"><b>▧</b><span><strong>Manage syllabus</strong><small>Organize chapters and topics</small></span>›</button></div></article>
+  <article class="card"><div class="card-head"><div><h3>Paper workflow</h3><p>From syllabus to print</p></div></div><div class="steps"><div><i>1</i><span><b>Choose exam details</b><small>Class, subject, marks and duration</small></span></div><div><i>2</i><span><b>Add or select questions</b><small>Manual bank or AI-assisted workflow</small></span></div><div><i>3</i><span><b>Preview and print</b><small>Traditional or professional layout</small></span></div></div></article></div>
+  <div class="notice"><b>Prototype status</b><span>This starter version demonstrates the interface and printable paper workflow. Multi-school accounts, secure approvals, cloud AI, textbook extraction and result processing require backend integration.</span></div>
+</section>
+<section id="paper" class="page">
+  <div class="section-intro"><div><h2>Question Paper Generator</h2><p>Enter exam details, add questions and create an A4 print-ready paper.</p></div><span class="pill">PDF / Print</span></div>
+  <div class="card">
+    <h3>1. Examination details</h3>
+    <div class="form-grid">
+      <label>School name<input id="schoolName" value="DEMO PUBLIC SCHOOL"></label>
+      <label>Academic year<input id="year" value="2026–27"></label>
+      <label>Examination<select id="examType"><option>Unit Test 1</option><option>Unit Test 2</option><option>Monthly Test</option><option>Half Yearly Examination</option><option>Annual / Final Examination</option><option>Pre-Board Examination</option></select></label>
+      <label>Class / Standard<input id="className" placeholder="e.g. Class 8" value="Class 8"></label>
+      <label>Subject<input id="subject" placeholder="e.g. Mathematics" value="Mathematics"></label>
+      <label>Medium<select id="medium"><option>English</option><option>Hindi</option><option>Marathi</option><option>Urdu</option></select></label>
+      <label>Exam date<input id="examDate" type="date"></label>
+      <label>Duration<input id="duration" value="1 Hour"></label>
+      <label>Maximum marks<input id="maxMarks" type="number" min="1" value="25"></label>
+      <label>Paper design<select id="design"><option value="traditional">Traditional school format</option><option value="professional">Professional format</option></select></label>
+      <label>Paper set<select id="paperSet"><option>Set A</option><option>Set B</option><option>Set C</option><option>Set D</option></select></label>
+      <label>Approval mode<select id="approval"><option>Direct generation</option><option>Approval required (demo)</option></select></label>
+    </div>
+    <hr><div class="row-between"><h3>2. Questions</h3><button class="secondary" id="addQuestion">＋ Add question</button></div>
+    <div id="questionEditor"></div>
+    <div class="form-actions"><button class="secondary" id="sampleQuestions">Load sample questions</button><button class="primary" id="previewPaper">Preview printable paper →</button></div>
+  </div>
+  <div id="paperPreviewWrap" class="card hidden"><div class="row-between"><div><h3>Paper preview</h3><p>Review before printing. Use your browser's print dialog to save as PDF.</p></div><div><button class="secondary" id="backEdit">Edit</button> <button class="primary" id="printPaper">Print / Save PDF</button></div></div><div id="paperPreview"></div></div>
+</section>
+<section id="questions" class="page">
+  <div class="section-intro"><div><h2>Question Bank</h2><p>Store reusable questions by class, subject, chapter and difficulty.</p></div><button class="primary" id="newBankQuestion">＋ Add question</button></div>
+  <div class="card"><div class="form-grid compact"><label>Class<input id="bankClass" value="Class 8"></label><label>Subject<input id="bankSubject" value="Mathematics"></label><label>Chapter<input id="bankChapter" placeholder="Chapter name"></label><label>Difficulty<select id="bankDifficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label></div><label>Question<textarea id="bankText" rows="3" placeholder="Type question here..."></textarea></label><div class="row-between"><small class="muted">Answers and explanations can be added in the next iteration.</small><button class="primary" id="saveBankQuestion">Save to question bank</button></div><hr><div class="row-between"><h3>Saved questions</h3><span class="pill" id="bankTotal">0 questions</span></div><div id="bankList" class="bank-list"></div></div>
+</section>
+<section id="syllabus" class="page"><div class="section-intro"><div><h2>Syllabus & Textbooks</h2><p>Set up board, class, subject, chapters and source material.</p></div></div><div class="card"><div class="form-grid"><label>Education board<select><option>Maharashtra State Board</option><option>CBSE</option><option>ICSE / ISC</option><option>NIOS</option><option>Other State Board</option><option>Other / International</option></select></label><label>Academic year<input value="2026–27"></label><label>Class<input placeholder="e.g. Class 8"></label><label>Subject<input placeholder="e.g. Science"></label></div><label>Chapter / topic list<textarea rows="4" placeholder="Enter one chapter or topic per line..."></textarea></label><div class="upload-box">＋ Upload textbook PDF <small>PDF analysis and chapter extraction will be enabled after backend/AI integration.</small><input type="file" accept="application/pdf"></div></div></section>
+<section id="exams" class="page"><div class="section-intro"><div><h2>Examinations</h2><p>Plan unit tests, monthly tests, half-yearly and final exams.</p></div></div><div class="card"><div class="empty">No examinations scheduled yet.<br><button class="primary" data-go="paper">Create your first question paper</button></div></div></section>
+<section id="results" class="page"><div class="section-intro"><div><h2>Results & Marks</h2><p>Marks entry, grades, marksheets and performance analytics.</p></div></div><div class="notice"><b>Next development module</b><span>Student roster, subject-wise marks entry, absent status, grade rules, result calculations and printable marksheets will be connected in the examination backend.</span></div></section>
+<section id="settings" class="page"><div class="section-intro"><div><h2>Settings</h2><p>Configure school identity and workflow preferences.</p></div></div><div class="card"><h3>Workspace preferences</h3><div class="form-grid"><label>Default language<select><option>English</option><option>Hindi</option><option>Marathi</option><option>Urdu</option></select></label><label>Default paper format<select><option>Traditional</option><option>Professional</option></select></label><label>Paper approval<select><option>School decides per paper</option><option>Always require approval</option><option>Direct generation</option></select></label><label>Default paper size<select><option>A4</option></select></label></div></div></section>
+<footer>EXAM PRO <span>by M DOT SOFT</span> · Examination management starter</footer>
+</main></div>
+<script src="app.js"></script>
+</body></html>
