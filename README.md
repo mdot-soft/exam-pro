@@ -1,31 +1,35 @@
-# EXAM PRO by M DOT SOFT — Starter Prototype
+# EXAM PRO — Cloudflare Backend Starter
+
+This is the next backend foundation for the EXAM PRO frontend prototype. It provides a Cloudflare Worker API and a multi-school D1 database schema.
 
 ## Included
-- Responsive dashboard and navigation
-- Question paper details form
-- Traditional and professional A4 print layouts
-- Question editor with marks and question types
-- Browser Print / Save as PDF
-- Local demo question bank (browser localStorage)
-- Syllabus and textbook upload placeholder
-- Examination, results and settings screens
+- `src/index.js` — Worker API routes: health check, create/list schools, create/list question bank entries.
+- `db/schema.sql` — D1 schema for schools, users, classes, subjects, questions, exams, paper sets, paper-question mapping, and audit logs.
+- `wrangler.toml` — Worker and D1 binding configuration.
 
-## Run locally
-Open `index.html` in a modern browser. No build step is required.
+## 1. Create the D1 database
+In Cloudflare dashboard, open Workers & Pages → D1 SQL Database → Create database. Name it `exam-pro-db`.
 
-## Deploy to Cloudflare Pages
-1. Create a GitHub repository, for example `exam-pro`.
-2. Upload the contents of this folder to the repository root.
-3. In Cloudflare Pages, connect the repository.
-4. Framework preset: None.
-5. Build command: leave blank.
-6. Build output directory: `/` (root).
+Copy the database ID into `wrangler.toml`, replacing `REPLACE_WITH_YOUR_D1_DATABASE_ID`.
 
-## Important prototype limitations
-This is a front-end starter, not a production multi-school SaaS. Data is stored only in the current browser using localStorage. Authentication, tenant isolation, Cloudflare D1, Workers APIs, AI question generation, PDF textbook extraction/OCR, approval workflow, answer-key generation, student records, marks entry, result calculations and server-side PDF generation still need implementation and testing before real school deployment.
+## 2. Create the tables
+Open the new D1 database → Console → paste and execute the full contents of `db/schema.sql`.
 
-## Product direction
-Product name: EXAM PRO
-Brand: EXAM PRO by M DOT SOFT
-Initial languages planned: English, Hindi, Marathi, Urdu; architecture should allow more.
-Boards planned: Maharashtra State Board, CBSE, ICSE/ISC, NIOS, other state and future international boards.
+## 3. Deploy the Worker
+From this folder using Wrangler:
+
+```bash
+npm install -g wrangler
+wrangler login
+wrangler deploy
+```
+
+## API routes
+- `GET /api/health`
+- `GET /api/schools`
+- `POST /api/schools` with JSON `{ "name": "Example School", "board": "Maharashtra State Board" }`
+- `GET /api/questions?school_id=SCHOOL_ID`
+- `POST /api/questions` with JSON containing `school_id` and `question_text`.
+
+## Important security note
+This is a development starter, not a production-ready SaaS backend. Authentication, tenant authorization, rate limiting, strict CORS, approval workflows, file upload security, and audit enforcement must be implemented before real schools or student data are onboarded. Do not expose this API publicly with real data until those controls are added. AI generation and textbook PDF extraction are not included yet.
