@@ -5,4 +5,4 @@ compatibility_date = "2026-12-27"
 [[d1_databases]]
 binding = "DB"
 database_name = "exam-pro-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "53b0c7ac-53e7-4ffd-9616-5a190b885283"
